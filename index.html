@@ -5,20 +5,23 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>वीडियो गिवर</title>
 <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600;700&family=Noto+Sans+Devanagari:wght@400;600&display=swap" rel="stylesheet">
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <style>
   *{box-sizing:border-box;margin:0;padding:0}
   body{background:#0d0d0f;color:#f2e9d0;font-family:'Noto Sans Devanagari',sans-serif;min-height:100vh}
   header{display:flex;justify-content:space-between;align-items:center;padding:18px 5%;border-bottom:1px solid #3a2f12;background:#111114;position:sticky;top:0;z-index:10}
-  .logo{font-family:'Playfair Display',serif;font-size:26px;color:#d4af37;letter-spacing:1px}
+  .logo{font-family:'Playfair Display',serif;font-size:26px;color:#d4af37;letter-spacing:1px;text-decoration:none}
   .logo span{color:#f2e9d0}
-  nav a{color:#f2e9d0;text-decoration:none;margin-left:18px;font-size:15px}
+  nav{display:flex;align-items:center;gap:6px}
+  nav a{color:#f2e9d0;text-decoration:none;margin-left:12px;font-size:15px;cursor:pointer}
   nav a.btn{background:#d4af37;color:#111;padding:8px 16px;border-radius:6px;font-weight:600}
+  #who{font-size:13px;color:#c9bc94}
   .banner{text-align:center;padding:14px 5%;background:linear-gradient(90deg,#2a2108,#4a3a0c,#2a2108);color:#f6d66b;font-size:17px;font-weight:600;border-bottom:1px solid #d4af37}
   .hero{text-align:center;padding:50px 5% 20px}
   .hero h1{font-family:'Playfair Display',serif;font-size:42px;color:#d4af37}
   .hero p{margin-top:10px;color:#c9bc94;font-size:17px}
   .cats{display:flex;flex-wrap:wrap;gap:10px;justify-content:center;padding:20px 5%}
-  .cat{border:1px solid #d4af37;color:#d4af37;padding:7px 16px;border-radius:20px;font-size:14px;cursor:pointer;background:transparent}
+  .cat{border:1px solid #d4af37;color:#d4af37;padding:7px 16px;border-radius:20px;font-size:14px;cursor:pointer;background:transparent;font-family:inherit}
   .cat:hover,.cat.active{background:#d4af37;color:#111}
   .rail-wrap{padding:30px 3% 10px}
   .rail{position:relative;padding-top:60px;margin-bottom:50px}
@@ -47,11 +50,11 @@
 <body>
 
 <header>
-  <div class="logo">Video <span>Giver</span></div>
-  <nav>
-    <a href="#">होम</a>
-    <a href="#">लॉगिन</a>
-    <a href="#" class="btn">साइन अप</a>
+  <a class="logo" href="index.html">Video <span>Giver</span></a>
+  <nav id="nav">
+    <a href="index.html">होम</a>
+    <a href="login.html">लॉगिन</a>
+    <a href="login.html" class="btn">साइन अप</a>
   </nav>
 </header>
 
@@ -69,12 +72,29 @@
 <section class="sub-cta">
   <h2>सारे वीडियो, 5 दिन तक</h2>
   <p>सिर्फ ₹149 में पूरी लाइब्रेरी खोलिए।</p>
-  <a href="#">सब्सक्रिप्शन लें</a>
+  <a href="login.html">सब्सक्रिप्शन लें</a>
 </section>
 
 <footer>© वीडियो गिवर</footer>
 
 <script>
+  // लॉगिन होने पर लिंक बदलता है: Supabase की चाबियाँ login.html की जैसी ही डालनी हैं
+  const SUPABASE_URL = "PASTE_PROJECT_URL_HERE";
+  const SUPABASE_KEY = "PASTE_ANON_KEY_HERE";
+
+  async function checkUser(){
+    if(SUPABASE_URL.startsWith('PASTE')) return;
+    const db = window.supabase.createClient(SUPABASE_URL, SUPABASE_KEY);
+    const { data } = await db.auth.getSession();
+    if(data.session){
+      const email = data.session.user.email;
+      document.getElementById('nav').innerHTML =
+        '<a href="index.html">होम</a><span id="who">' + email + '</span><a class="btn" id="out">लॉगआउट</a>';
+      document.getElementById('out').onclick = async () => { await db.auth.signOut(); location.reload(); };
+    }
+  }
+  checkUser();
+
   // श्रेणियाँ — बाकी नाम बाद में बदले जाएँगे
   const categories = [
     "सी पी","मोमसन","इंडियन सी पी","श्रेणी 4","श्रेणी 5",
@@ -82,7 +102,6 @@
   ];
 
   // वीडियो की सूची — अपलोड के बाद यहाँ जोड़ी जाएगी
-  // उदाहरण: {title:"नाम", thumb:"फोटो का लिंक", cat:"सी पी"}
   const videos = [];
 
   const catsEl = document.getElementById('cats');
@@ -105,7 +124,6 @@
   function render(){
     const list = current==='सभी' ? videos : videos.filter(v=>v.cat===current);
     const items = list.length ? list.map(makeItem) : Array.from({length:8},()=>makeItem(null));
-    // हर रेल पर 4 आइटम
     let html='';
     for(let i=0;i<items.length;i+=4){
       html += `<div class="rail"><div class="row">${items.slice(i,i+4).join('')}</div></div>`;
