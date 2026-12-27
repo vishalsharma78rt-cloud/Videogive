@@ -79,8 +79,294 @@
 
 <script>
   // लॉगिन होने पर लिंक बदलता है: Supabase की चाबियाँ login.html की जैसी ही डालनी हैं
+  const SUPABASE_URL = "https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2";
+  const SUPABASE_KEY = "<!DOCTYPE html>
+<html lang="hi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>वीडियो गिवर</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600;700&family=Noto+Sans+Devanagari:wght@400;600&display=swap" rel="stylesheet">
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<style>
+  *{box-sizing:border-box;margin:0;padding:0}
+  body{background:#0d0d0f;color:#f2e9d0;font-family:'Noto Sans Devanagari',sans-serif;min-height:100vh}
+  header{display:flex;justify-content:space-between;align-items:center;padding:18px 5%;border-bottom:1px solid #3a2f12;background:#111114;position:sticky;top:0;z-index:10}
+  .logo{font-family:'Playfair Display',serif;font-size:26px;color:#d4af37;letter-spacing:1px;text-decoration:none}
+  .logo span{color:#f2e9d0}
+  nav{display:flex;align-items:center;gap:6px}
+  nav a{color:#f2e9d0;text-decoration:none;margin-left:12px;font-size:15px;cursor:pointer}
+  nav a.btn{background:#d4af37;color:#111;padding:8px 16px;border-radius:6px;font-weight:600}
+  #who{font-size:13px;color:#c9bc94}
+  .banner{text-align:center;padding:14px 5%;background:linear-gradient(90deg,#2a2108,#4a3a0c,#2a2108);color:#f6d66b;font-size:17px;font-weight:600;border-bottom:1px solid #d4af37}
+  .hero{text-align:center;padding:50px 5% 20px}
+  .hero h1{font-family:'Playfair Display',serif;font-size:42px;color:#d4af37}
+  .hero p{margin-top:10px;color:#c9bc94;font-size:17px}
+  .cats{display:flex;flex-wrap:wrap;gap:10px;justify-content:center;padding:20px 5%}
+  .cat{border:1px solid #d4af37;color:#d4af37;padding:7px 16px;border-radius:20px;font-size:14px;cursor:pointer;background:transparent;font-family:inherit}
+  .cat:hover,.cat.active{background:#d4af37;color:#111}
+  .rail-wrap{padding:30px 3% 10px}
+  .rail{position:relative;padding-top:60px;margin-bottom:50px}
+  .rail::before{content:'';position:absolute;top:34px;left:0;right:0;height:8px;border-radius:4px;background:linear-gradient(#b8922b,#6b5416);box-shadow:0 4px 8px rgba(0,0,0,.6)}
+  .row{display:grid;grid-template-columns:repeat(auto-fill,minmax(170px,1fr));gap:26px 20px}
+  .item{position:relative;text-align:center;padding-top:38px}
+  .price{position:absolute;top:-4px;left:50%;transform:translateX(-50%);background:#d4af37;color:#111;font-weight:700;font-size:14px;padding:3px 12px;border-radius:12px;z-index:3}
+  .hook{position:absolute;top:14px;left:50%;transform:translateX(-50%);width:34px;height:34px;border:4px solid #d4af37;border-bottom-color:transparent;border-radius:50%;z-index:2}
+  .hanger{position:absolute;top:36px;left:50%;transform:translateX(-50%);width:70%;height:18px;border-top:4px solid #d4af37;border-radius:50% 50% 0 0;z-index:2}
+  .thumb{position:relative;margin-top:34px;aspect-ratio:3/4;background:linear-gradient(145deg,#1b1b20,#26262c);border:2px solid #d4af37;border-radius:8px;display:flex;align-items:center;justify-content:center;flex-direction:column;overflow:hidden;box-shadow:0 8px 18px rgba(0,0,0,.7);transition:transform .25s}
+  .item:hover .thumb{transform:translateY(-6px) rotate(-1deg)}
+  .thumb img{width:100%;height:100%;object-fit:cover}
+  .lock{font-size:30px;color:#d4af37;opacity:.8}
+  .thumb small{color:#8a7d55;margin-top:6px}
+  .title{margin-top:10px;font-size:14px;color:#e8dcb5}
+  .actions{margin-top:8px;display:flex;gap:6px;justify-content:center}
+  .actions button{flex:1;border:1px solid #d4af37;background:transparent;color:#d4af37;padding:6px 4px;border-radius:5px;font-size:12px;cursor:pointer;font-family:inherit}
+  .actions button.buy{background:#d4af37;color:#111;font-weight:600}
+  .sub-cta{text-align:center;margin:20px 5% 60px;padding:34px 20px;border:1px solid #d4af37;border-radius:12px;background:#131316}
+  .sub-cta h2{font-family:'Playfair Display',serif;color:#d4af37;font-size:28px}
+  .sub-cta p{margin:10px 0 18px;color:#c9bc94}
+  .sub-cta a{background:#d4af37;color:#111;padding:12px 28px;border-radius:8px;text-decoration:none;font-weight:700}
+  footer{text-align:center;padding:24px;color:#7a6e49;font-size:13px;border-top:1px solid #2a2310}
+</style>
+</head>
+<body>
+
+<header>
+  <a class="logo" href="index.html">Video <span>Giver</span></a>
+  <nav id="nav">
+    <a href="index.html">होम</a>
+    <a href="login.html">लॉगिन</a>
+    <a href="login.html" class="btn">साइन अप</a>
+  </nav>
+</header>
+
+<div class="banner">🎬 सिर्फ ₹149 में 5 दिन की सब्सक्रिप्शन — सारे वीडियो देखें</div>
+
+<section class="hero">
+  <h1>वीडियो गिवर</h1>
+  <p>अपना पसंदीदा वीडियो चुनिए — सिर्फ ₹5 में एक वीडियो</p>
+</section>
+
+<div class="cats" id="cats"></div>
+
+<div class="rail-wrap" id="rails"></div>
+
+<section class="sub-cta">
+  <h2>सारे वीडियो, 5 दिन तक</h2>
+  <p>सिर्फ ₹149 में पूरी लाइब्रेरी खोलिए।</p>
+  <a href="login.html">सब्सक्रिप्शन लें</a>
+</section>
+
+<footer>© वीडियो गिवर</footer>
+
+<script>
+  // लॉगिन होने पर लिंक बदलता है: Supabase की चाबियाँ login.html की जैसी ही डालनी हैं
+  const SUPABASE_URL = "https://dlfjwmypedfnhoatubrk.supabase.co";
+  const SUPABASE_KEY = "sb_publishable_aNQXxIROcRz0QScqyiQMMQ_H6-ga8YC";
+
+  async function checkUser(){
+    if(SUPABASE_URL.startsWith('PASTE')) return;
+    const db = window.supabase.createClient(SUPABASE_URL, SUPABASE_KEY);
+    const { data } = await db.auth.getSession();
+    if(data.session){
+      const email = data.session.user.email;
+      document.getElementById('nav').innerHTML =
+        '<a href="index.html">होम</a><span id="who">' + email + '</span><a class="btn" id="out">लॉगआउट</a>';
+      document.getElementById('out').onclick = async () => { await db.auth.signOut(); location.reload(); };
+    }
+  }
+  checkUser();
+
+  // श्रेणियाँ — बाकी नाम बाद में बदले जाएँगे
+  const categories = [
+    "सी पी","मोमसन","इंडियन सी पी","श्रेणी 4","श्रेणी 5",
+    "श्रेणी 6","श्रेणी 7","श्रेणी 8","श्रेणी 9","श्रेणी 10"
+  ];
+
+  // वीडियो की सूची — अपलोड के बाद यहाँ जोड़ी जाएगी
+  const videos = [];
+
+  const catsEl = document.getElementById('cats');
+  const railsEl = document.getElementById('rails');
+  let current = 'सभी';
+
+  function makeItem(v){
+    const thumb = v ? `<img src="${v.thumb}" alt="">` : `<div class="lock">🔒</div><small>जल्द आ रहा है</small>`;
+    const title = v ? v.title : 'खाली जगह';
+    return `<div class="item">
+      <div class="price">₹5</div>
+      <div class="hook"></div>
+      <div class="hanger"></div>
+      <div class="thumb">${thumb}</div>
+      <div class="title">${title}</div>
+      <div class="actions"><button class="buy">₹5 में खरीदें</button><button>सब्सक्रिप्शन</button></div>
+    </div>`;
+  }
+
+  function render(){
+    const list = current==='सभी' ? videos : videos.filter(v=>v.cat===current);
+    const items = list.length ? list.map(makeItem) : Array.from({length:8},()=>makeItem(null));
+    let html='';
+    for(let i=0;i<items.length;i+=4){
+      html += `<div class="rail"><div class="row">${items.slice(i,i+4).join('')}</div></div>`;
+    }
+    railsEl.innerHTML = html;
+  }
+
+  function renderCats(){
+    catsEl.innerHTML = ['सभी',...categories].map(c=>
+      `<button class="cat ${c===current?'active':''}" data-c="${c}">${c}</button>`).join('');
+    catsEl.querySelectorAll('.cat').forEach(b=>b.onclick=()=>{current=b.dataset.c;renderCats();render();});
+  }
+
+  renderCats();
+  render();
+</script>
+</body>
+</html><!DOCTYPE html>
+<html lang="hi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>वीडियो गिवर</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600;700&family=Noto+Sans+Devanagari:wght@400;600&display=swap" rel="stylesheet">
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<style>
+  *{box-sizing:border-box;margin:0;padding:0}
+  body{background:#0d0d0f;color:#f2e9d0;font-family:'Noto Sans Devanagari',sans-serif;min-height:100vh}
+  header{display:flex;justify-content:space-between;align-items:center;padding:18px 5%;border-bottom:1px solid #3a2f12;background:#111114;position:sticky;top:0;z-index:10}
+  .logo{font-family:'Playfair Display',serif;font-size:26px;color:#d4af37;letter-spacing:1px;text-decoration:none}
+  .logo span{color:#f2e9d0}
+  nav{display:flex;align-items:center;gap:6px}
+  nav a{color:#f2e9d0;text-decoration:none;margin-left:12px;font-size:15px;cursor:pointer}
+  nav a.btn{background:#d4af37;color:#111;padding:8px 16px;border-radius:6px;font-weight:600}
+  #who{font-size:13px;color:#c9bc94}
+  .banner{text-align:center;padding:14px 5%;background:linear-gradient(90deg,#2a2108,#4a3a0c,#2a2108);color:#f6d66b;font-size:17px;font-weight:600;border-bottom:1px solid #d4af37}
+  .hero{text-align:center;padding:50px 5% 20px}
+  .hero h1{font-family:'Playfair Display',serif;font-size:42px;color:#d4af37}
+  .hero p{margin-top:10px;color:#c9bc94;font-size:17px}
+  .cats{display:flex;flex-wrap:wrap;gap:10px;justify-content:center;padding:20px 5%}
+  .cat{border:1px solid #d4af37;color:#d4af37;padding:7px 16px;border-radius:20px;font-size:14px;cursor:pointer;background:transparent;font-family:inherit}
+  .cat:hover,.cat.active{background:#d4af37;color:#111}
+  .rail-wrap{padding:30px 3% 10px}
+  .rail{position:relative;padding-top:60px;margin-bottom:50px}
+  .rail::before{content:'';position:absolute;top:34px;left:0;right:0;height:8px;border-radius:4px;background:linear-gradient(#b8922b,#6b5416);box-shadow:0 4px 8px rgba(0,0,0,.6)}
+  .row{display:grid;grid-template-columns:repeat(auto-fill,minmax(170px,1fr));gap:26px 20px}
+  .item{position:relative;text-align:center;padding-top:38px}
+  .price{position:absolute;top:-4px;left:50%;transform:translateX(-50%);background:#d4af37;color:#111;font-weight:700;font-size:14px;padding:3px 12px;border-radius:12px;z-index:3}
+  .hook{position:absolute;top:14px;left:50%;transform:translateX(-50%);width:34px;height:34px;border:4px solid #d4af37;border-bottom-color:transparent;border-radius:50%;z-index:2}
+  .hanger{position:absolute;top:36px;left:50%;transform:translateX(-50%);width:70%;height:18px;border-top:4px solid #d4af37;border-radius:50% 50% 0 0;z-index:2}
+  .thumb{position:relative;margin-top:34px;aspect-ratio:3/4;background:linear-gradient(145deg,#1b1b20,#26262c);border:2px solid #d4af37;border-radius:8px;display:flex;align-items:center;justify-content:center;flex-direction:column;overflow:hidden;box-shadow:0 8px 18px rgba(0,0,0,.7);transition:transform .25s}
+  .item:hover .thumb{transform:translateY(-6px) rotate(-1deg)}
+  .thumb img{width:100%;height:100%;object-fit:cover}
+  .lock{font-size:30px;color:#d4af37;opacity:.8}
+  .thumb small{color:#8a7d55;margin-top:6px}
+  .title{margin-top:10px;font-size:14px;color:#e8dcb5}
+  .actions{margin-top:8px;display:flex;gap:6px;justify-content:center}
+  .actions button{flex:1;border:1px solid #d4af37;background:transparent;color:#d4af37;padding:6px 4px;border-radius:5px;font-size:12px;cursor:pointer;font-family:inherit}
+  .actions button.buy{background:#d4af37;color:#111;font-weight:600}
+  .sub-cta{text-align:center;margin:20px 5% 60px;padding:34px 20px;border:1px solid #d4af37;border-radius:12px;background:#131316}
+  .sub-cta h2{font-family:'Playfair Display',serif;color:#d4af37;font-size:28px}
+  .sub-cta p{margin:10px 0 18px;color:#c9bc94}
+  .sub-cta a{background:#d4af37;color:#111;padding:12px 28px;border-radius:8px;text-decoration:none;font-weight:700}
+  footer{text-align:center;padding:24px;color:#7a6e49;font-size:13px;border-top:1px solid #2a2310}
+</style>
+</head>
+<body>
+
+<header>
+  <a class="logo" href="index.html">Video <span>Giver</span></a>
+  <nav id="nav">
+    <a href="index.html">होम</a>
+    <a href="login.html">लॉगिन</a>
+    <a href="login.html" class="btn">साइन अप</a>
+  </nav>
+</header>
+
+<div class="banner">🎬 सिर्फ ₹149 में 5 दिन की सब्सक्रिप्शन — सारे वीडियो देखें</div>
+
+<section class="hero">
+  <h1>वीडियो गिवर</h1>
+  <p>अपना पसंदीदा वीडियो चुनिए — सिर्फ ₹5 में एक वीडियो</p>
+</section>
+
+<div class="cats" id="cats"></div>
+
+<div class="rail-wrap" id="rails"></div>
+
+<section class="sub-cta">
+  <h2>सारे वीडियो, 5 दिन तक</h2>
+  <p>सिर्फ ₹149 में पूरी लाइब्रेरी खोलिए।</p>
+  <a href="login.html">सब्सक्रिप्शन लें</a>
+</section>
+
+<footer>© वीडियो गिवर</footer>
+
+<script>
+  // लॉगिन होने पर लिंक बदलता है: Supabase की चाबियाँ login.html की जैसी ही डालनी हैं
   const SUPABASE_URL = "PASTE_PROJECT_URL_HERE";
   const SUPABASE_KEY = "PASTE_ANON_KEY_HERE";
+
+  async function checkUser(){
+    if(SUPABASE_URL.startsWith('PASTE')) return;
+    const db = window.supabase.createClient(SUPABASE_URL, SUPABASE_KEY);
+    const { data } = await db.auth.getSession();
+    if(data.session){
+      const email = data.session.user.email;
+      document.getElementById('nav').innerHTML =
+        '<a href="index.html">होम</a><span id="who">' + email + '</span><a class="btn" id="out">लॉगआउट</a>';
+      document.getElementById('out').onclick = async () => { await db.auth.signOut(); location.reload(); };
+    }
+  }
+  checkUser();
+
+  // श्रेणियाँ — बाकी नाम बाद में बदले जाएँगे
+  const categories = [
+    "सी पी","मोमसन","इंडियन सी पी","श्रेणी 4","श्रेणी 5",
+    "श्रेणी 6","श्रेणी 7","श्रेणी 8","श्रेणी 9","श्रेणी 10"
+  ];
+
+  // वीडियो की सूची — अपलोड के बाद यहाँ जोड़ी जाएगी
+  const videos = [];
+
+  const catsEl = document.getElementById('cats');
+  const railsEl = document.getElementById('rails');
+  let current = 'सभी';
+
+  function makeItem(v){
+    const thumb = v ? `<img src="${v.thumb}" alt="">` : `<div class="lock">🔒</div><small>जल्द आ रहा है</small>`;
+    const title = v ? v.title : 'खाली जगह';
+    return `<div class="item">
+      <div class="price">₹5</div>
+      <div class="hook"></div>
+      <div class="hanger"></div>
+      <div class="thumb">${thumb}</div>
+      <div class="title">${title}</div>
+      <div class="actions"><button class="buy">₹5 में खरीदें</button><button>सब्सक्रिप्शन</button></div>
+    </div>`;
+  }
+
+  function render(){
+    const list = current==='सभी' ? videos : videos.filter(v=>v.cat===current);
+    const items = list.length ? list.map(makeItem) : Array.from({length:8},()=>makeItem(null));
+    let html='';
+    for(let i=0;i<items.length;i+=4){
+      html += `<div class="rail"><div class="row">${items.slice(i,i+4).join('')}</div></div>`;
+    }
+    railsEl.innerHTML = html;
+  }
+
+  function renderCats(){
+    catsEl.innerHTML = ['सभी',...categories].map(c=>
+      `<button class="cat ${c===current?'active':''}" data-c="${c}">${c}</button>`).join('');
+    catsEl.querySelectorAll('.cat').forEach(b=>b.onclick=()=>{current=b.dataset.c;renderCats();render();});
+  }
+
+  renderCats();
+  render();
+</script>
+</body>
+</html>";
 
   async function checkUser(){
     if(SUPABASE_URL.startsWith('PASTE')) return;
