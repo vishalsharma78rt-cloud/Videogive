@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>लॉगिन — वीडियो गिवर</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600;700&family=Noto+Sans+Devanagari:wght@400;600&display=swap" rel="stylesheet">
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<style>
+  *{box-sizing:border-box;margin:0;padding:0}
+  body{background:#0d0d0f;color:#f2e9d0;font-family:'Noto Sans Devanagari',sans-serif;min-height:100vh;display:flex;flex-direction:column}
+  header{padding:18px 5%;border-bottom:1px solid #3a2f12;background:#111114}
+  header a{font-family:'Playfair Display',serif;font-size:26px;color:#d4af37;text-decoration:none}
+  header a span{color:#f2e9d0}
+  .wrap{flex:1;display:flex;align-items:center;justify-content:center;padding:30px 5%}
+  .box{width:100%;max-width:400px;background:#131316;border:1px solid #d4af37;border-radius:12px;padding:30px 24px;box-shadow:0 10px 30px rgba(0,0,0,.6)}
+  h1{font-family:'Playfair Display',serif;color:#d4af37;text-align:center;font-size:28px;margin-bottom:6px}
+  .sub{text-align:center;color:#c9bc94;font-size:14px;margin-bottom:22px}
+  label{display:block;font-size:14px;margin:12px 0 6px;color:#e8dcb5}
+  input{width:100%;padding:12px;border-radius:6px;border:1px solid #5a4a1c;background:#0d0d0f;color:#f2e9d0;font-size:16px;font-family:inherit}
+  input:focus{outline:none;border-color:#d4af37}
+  button.main{width:100%;margin-top:20px;padding:13px;border:none;border-radius:8px;background:#d4af37;color:#111;font-weight:700;font-size:16px;cursor:pointer;font-family:inherit}
+  .toggle{text-align:center;margin-top:16px;font-size:14px;color:#c9bc94}
+  .toggle a{color:#d4af37;cursor:pointer;text-decoration:underline}
+  .msg{margin-top:14px;text-align:center;font-size:14px;min-height:20px}
+  .err{color:#ff8a80}
+  .ok{color:#8be28b}
+</style>
+</head>
+<body>
+
+<header><a href="index.html">Video <span>Giver</span></a></header>
+
+<div class="wrap">
+  <div class="box">
+    <h1 id="title">लॉगिन</h1>
+    <div class="sub" id="sub">अपने खाते में प्रवेश करें</div>
+
+    <label for="email">ईमेल</label>
+    <input type="email" id="email" placeholder="aap@example.com" autocomplete="email">
+
+    <label for="pass">पासवर्ड</label>
+    <input type="password" id="pass" placeholder="कम से कम 6 अक्षर" autocomplete="current-password">
+
+    <button class="main" id="go">लॉगिन करें</button>
+    <div class="msg" id="msg"></div>
+
+    <div class="toggle" id="toggle">नया यूज़र हैं? <a id="swap">साइन अप करें</a></div>
+  </div>
+</div>
+
+<script>
+  const SUPABASE_URL = "https://dlfjwmypedfnhoatubrk.supabase.co";
+  const SUPABASE_KEY = "sb_publishable_aNQXxIROcRz0QScqyiQMMQ_H6-ga8YC";
+  const db = window.supabase.createClient(SUPABASE_URL, SUPABASE_KEY);
+
+  let mode = 'login';
+  const $ = id => document.getElementById(id);
+
+  function setMode(m){
+    mode = m;
+    $('msg').textContent = '';
+    if(m==='login'){
+      $('title').textContent='लॉगिन'; $('sub').textContent='अपने खाते में प्रवेश करें';
+      $('go').textContent='लॉगिन करें';
+      $('toggle').innerHTML='नया यूज़र हैं? <a id="swap">साइन अप करें</a>';
+    } else {
+      $('title').textContent='साइन अप'; $('sub').textContent='नया खाता बनाएं';
+      $('go').textContent='खाता बनाएं';
+      $('toggle').innerHTML='पहले से खाता है? <a id="swap">लॉगिन करें</a>';
+    }
+    $('swap').onclick = () => setMode(m==='login'?'signup':'login');
+  }
+  $('swap').onclick = () => setMode('signup');
+
+  function show(text, ok){
+    $('msg').className = 'msg ' + (ok?'ok':'err');
+    $('msg').textContent = text;
+  }
+
+  $('go').onclick = async () => {
+    const email = $('email').value.trim();
+    const password = $('pass').value;
+    if(!email || password.length < 6){ show('सही ईमेल और कम से कम 6 अक्षर का पासवर्ड डालें'); return; }
+    $('go').disabled = true;
+    try{
+      if(mode==='signup'){
+        const {data, error} = await db.auth.signUp({email, password});
+        if(error) throw error;
+        if(data.session){ location.href='index.html'; }
+        else { show('खाता बन गया! अपनी ईमेल खोलकर लिंक पर दबाएं, फिर लॉगिन करें।', true); }
+      } else {
+        const {error} = await db.auth.signInWithPassword({email, password});
+        if(error) throw error;
+        location.href='index.html';
+      }
+    }catch(e){
+      show(e.message || 'कुछ गड़बड़ हुई, दोबारा कोशिश करें');
+    }
+    $('go').disabled = false;
+  };
+</script>
+</body>
+</html>
