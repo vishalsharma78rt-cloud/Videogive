@@ -4,6 +4,7 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Video Giver</title>
+  <script src="https://checkout.razorpay.com/v1/checkout.js"></script>
   <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
   <style>
     body { margin:0; font-family: sans-serif; background:#111; color:#f5e6b3; }
@@ -40,34 +41,21 @@
   const SUPABASE_URL = "https://dlfjwmypedfnhoatubrk.supabase.co";
   const SUPABASE_KEY = "sb_publishable_aNQXxIROcRz0QScqyiQMMQ_H6-ga8YC";
   const db = window.supabase.createClient(SUPABASE_URL, SUPABASE_KEY);
-  let currentSession = null;
 
   async function setupNav(){
     const { data } = await db.auth.getSession();
-    currentSession = data.session;
-    if(currentSession){
-      const email = currentSession.user.email;
+    if(data.session){
+      const email = data.session.user.email;
       document.getElementById('nav').innerHTML =
         '<a href="index.html">होम</a><span>' + email + '</span><a class="btn" id="out">लॉगआउट</a>';
       document.getElementById('out').onclick = async () => { await db.auth.signOut(); location.reload(); };
     }
   }
 
-  async function loadRazorpay(){
-    if (window.Razorpay) return;
-    await new Promise((resolve) => {
-      const s = document.createElement('script');
-      s.src = 'https://checkout.razorpay.com/v1/checkout.js';
-      s.onload = resolve;
-      document.body.appendChild(s);
-    });
-  }
-
   async function buy(type, videoId){
     const { data } = await db.auth.getSession();
     const session = data.session;
     if(!session){ location.href = 'login.html'; return; }
-    await loadRazorpay();
 
     const res = await fetch('/api/create-order', {
       method: 'POST',
@@ -99,7 +87,7 @@
         else { alert('भुगतान की पुष्टि नहीं हुई'); }
       }
     };
-    new window.Razorpay(options).open();
+    new Razorpay(options).open();
   }
 
   setupNav();
