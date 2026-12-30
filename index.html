@@ -40,16 +40,17 @@
   const SUPABASE_URL = "https://dlfjwmypedfnhoatubrk.supabase.co";
   const SUPABASE_KEY = "sb_publishable_aNQXxIROcRz0QScqyiQMMQ_H6-ga8YC";
   const db = window.supabase.createClient(SUPABASE_URL, SUPABASE_KEY);
+  let currentSession = null;
 
-  async function checkUser(){
+  async function setupNav(){
     const { data } = await db.auth.getSession();
-    if(data.session){
-      const email = data.session.user.email;
+    currentSession = data.session;
+    if(currentSession){
+      const email = currentSession.user.email;
       document.getElementById('nav').innerHTML =
-        '<a href="index.html">होम</a><span id="who">' + email + '</span><a class="btn" id="out">लॉगआउट</a>';
+        '<a href="index.html">होम</a><span>' + email + '</span><a class="btn" id="out">लॉगआउट</a>';
       document.getElementById('out').onclick = async () => { await db.auth.signOut(); location.reload(); };
     }
-    return data.session;
   }
 
   async function loadRazorpay(){
@@ -63,8 +64,9 @@
   }
 
   async function buy(type, videoId){
-    const session = await checkUser();
-    if(!session){ alert('पहले लॉगिन करें'); return; }
+    const { data } = await db.auth.getSession();
+    const session = data.session;
+    if(!session){ location.href = 'login.html'; return; }
     await loadRazorpay();
 
     const res = await fetch('/api/create-order', {
@@ -100,7 +102,7 @@
     new window.Razorpay(options).open();
   }
 
-  checkUser();
+  setupNav();
 
   const categories = [
     "सी पी","मोमसन","इंडियन सी पी","श्रेणी 4","श्रेणी 5",
