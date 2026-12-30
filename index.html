@@ -1,3 +1,40 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Video Giver</title>
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <style>
+    body { margin:0; font-family: sans-serif; background:#111; color:#f5e6b3; }
+    header { display:flex; justify-content:space-between; align-items:center; padding:12px 16px; border-bottom:1px solid #333; }
+    nav a, nav span { color:#f5e6b3; margin-left:10px; text-decoration:none; }
+    .btn { background:#d4af37; color:#111; padding:6px 10px; border-radius:6px; cursor:pointer; }
+    .banner { text-align:center; padding:12px; background:#1c1c1c; }
+    .cats { display:flex; gap:8px; overflow-x:auto; padding:12px; }
+    .cat { background:#222; color:#f5e6b3; border:1px solid #444; padding:6px 12px; border-radius:20px; cursor:pointer; white-space:nowrap; }
+    .cat.active { background:#d4af37; color:#111; }
+    .rail { margin:16px 0; }
+    .row { display:flex; gap:12px; overflow-x:auto; padding:0 12px; }
+    .item { min-width:160px; background:#1c1c1c; border-radius:10px; padding:10px; text-align:center; }
+    .price { color:#d4af37; font-weight:bold; }
+    .thumb img { width:100%; border-radius:6px; }
+    .lock { font-size:32px; padding:30px 0; }
+    .title { margin:6px 0; font-size:14px; }
+    .actions { display:flex; flex-direction:column; gap:6px; }
+    .actions button { background:#d4af37; border:none; color:#111; padding:6px; border-radius:6px; cursor:pointer; }
+  </style>
+</head>
+<body>
+  <header>
+    <strong>Video Giver</strong>
+    <nav id="nav"><a href="index.html">होम</a></nav>
+  </header>
+
+  <div class="banner">5 दिन का सब्सक्रिप्शन ₹149 | एक वीडियो ₹5</div>
+
+  <div class="cats" id="cats"></div>
+  <div id="rails"></div>
 
 <script>
   const SUPABASE_URL = "https://dlfjwmypedfnhoatubrk.supabase.co";
@@ -77,11 +114,9 @@
   function makeItem(v){
     const thumb = v ? `<img src="${v.thumb}" alt="">` : `<div class="lock">🔒</div><small>जल्द आ रहा है</small>`;
     const title = v ? v.title : 'खाली जगह';
-    const buyBtn = v ? `<button class="buy" onclick="buy('video','${v.id}')">₹5 में खरीदें</button>` : `<button class="buy">₹5 में खरीदें</button>`;
+    const buyBtn = v ? `<button onclick="buy('video','${v.id}')">₹5 में खरीदें</button>` : `<button>₹5 में खरीदें</button>`;
     return `<div class="item">
       <div class="price">₹5</div>
-      <div class="hook"></div>
-      <div class="hanger"></div>
       <div class="thumb">${thumb}</div>
       <div class="title">${title}</div>
       <div class="actions">${buyBtn}<button onclick="buy('subscription')">सब्सक्रिप्शन ₹149</button></div>
@@ -107,3 +142,5 @@
   renderCats();
   render();
 </script>
+</body>
+</html>
